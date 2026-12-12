@@ -1,92 +1,211 @@
-import { useEffect, useRef, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import Lenis from 'lenis'
-import Scene from './Scene.jsx'
-import { SHOP, ticker, categories, stats, products } from './content.js'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { CAMPAIGN_IMAGE, categories, HERO_MASCOT, products, SHOP } from './content.js'
 
-const bgs = ['#38bdf8', '#fcd34d', '#fdf2f8', '#fff7ed', '#7c3aed']
+const money = (value) => `₹${value.toLocaleString('en-IN')}`
 
-export default function App() {
-  const progress = useRef(0), squash = useRef(0), [load, setLoad] = useState(0), [count, setCount] = useState(0)
+function ExternalArrow() {
+  return <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
+}
 
-  useEffect(() => { // fake-but-smooth loader
-    let n = 0; const id = setInterval(() => { n += 4; setLoad(Math.min(n, 100)); if (n >= 100) clearInterval(id) }, 40)
-    return () => clearInterval(id)
-  }, [])
-
-  useEffect(() => {
-    const lenis = new Lenis({ lerp: 0.09 })
-    const secs = [...document.querySelectorAll('[data-s]')]
-    const update = () => {
-      const y = window.scrollY + innerHeight * 0.5
-      let i = 0; secs.forEach((s, k) => { if (s.offsetTop <= y) i = k })
-      const top = secs[i].offsetTop, next = secs[i + 1] ? secs[i + 1].offsetTop : top + secs[i].offsetHeight
-      progress.current = i + Math.min(Math.max((y - top) / (next - top), 0), 1) * 0.999
-      document.documentElement.style.setProperty('--bg', bgs[i])
-    }
-    lenis.on('scroll', update); update()
-    let raf; const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop) }; raf = requestAnimationFrame(loop)
-    const io = new IntersectionObserver((e) => e.forEach((x) => x.isIntersecting && x.target.classList.add('in')), { threshold: 0.15 })
-    document.querySelectorAll('.rv').forEach((el) => io.observe(el))
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); io.disconnect() }
-  }, [])
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const links = [
+    { label: 'The finds', href: '#finds' },
+    { label: 'Shop by mood', href: '#moods' },
+    { label: 'Our little corner', href: '#about' },
+  ]
 
   return (
     <>
-      <div className={'loader' + (load >= 100 ? ' done' : '')}><b>ToysHub</b><span>{load}%</span></div>
-      <Canvas className="cv" dpr={[1, 1.75]} camera={{ position: [0, 0, 7], fov: 40 }} gl={{ alpha: true, powerPreference: 'high-performance' }}>
-        <Scene progress={progress} squash={squash} />
-      </Canvas>
-
-      <main className="content">
-        <nav><b>ToysHub<small> Panipat</small></b><a className="btn sm" href={SHOP + '/products'}>Shop now</a></nav>
-
-        <section data-s className="hero">
-          <div className="col rv">
-            <p className="tag">Big fun · Small price</p>
-            <h1>Endless <em>joy</em>,<br />sab kuchh sirf <span className="n">₹99</span></h1>
-            <p>Toys, games, gifts aur bahut kuch. Same day shipping available.</p>
-            <a className="btn" href={SHOP + '/products'}>Shop now →</a>
-            <p className="hint">👆 Bear ko click karke dekho</p>
-          </div>
-        </section>
-
-        <section data-s className="why">
-          <div className="col right rv">
-            <h2>You name it,<br />we have it.</h2>
-            <div className="stats">{stats.map(([a, b]) => <div key={a}><b>{a}</b><span>{b}</span></div>)}</div>
-          </div>
-        </section>
-
-        <section data-s className="cats">
-          <h2 className="rv">Category you may like</h2>
-          <div className="grid5">
-            {categories.map((c, i) => (
-              <a key={c.name} className="cat rv" style={{ '--c': c.color, transitionDelay: i * 70 + 'ms' }} href={SHOP + c.link}>
-                <i>{c.emoji}</i><span>{c.name}</span>
-              </a>
+      <div className="ticker" aria-label="Toys for every child. Same-day shipping available in Panipat.">
+        <div className="ticker-track" aria-hidden="true">
+          {Array.from({ length: 2 }).map((_, index) => (
+            <span className="ticker-set" key={index}>
+              <span>TOYS FOR EVERY CHILD</span><i />
+              <span>YOU NAME IT, WE HAVE IT</span><i />
+              <span>SAME-DAY SHIPPING IN PANIPAT</span><i />
+            </span>
+          ))}
+        </div>
+      </div>
+      <header className="site-header">
+        <a className="wordmark" href="#home" aria-label="ToysHub home">toys<span>hub</span><b>®</b></a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links.map((link) => <a href={link.href} key={link.label}>{link.label}</a>)}
+        </nav>
+        <a className="header-shop" href={SHOP + '/products'}>
+          Shop all toys <ExternalArrow />
+        </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+      </header>
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            className="mobile-menu"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+          >
+            {links.map((link) => (
+              <a href={link.href} key={link.label} onClick={() => setMenuOpen(false)}>{link.label}<ArrowRight size={18} /></a>
             ))}
-          </div>
-        </section>
+            <a href={SHOP + '/products'}>Shop all toys<ExternalArrow /></a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
 
-        <section data-s className="prods">
-          <h2 className="rv">Top picks · 30% off</h2>
-          <div className="grid3">
-            {products.map((p, i) => (
-              <article key={p.name} className="card rv" style={{ transitionDelay: (i % 3) * 80 + 'ms' }}>
-                <div className="pic" style={{ background: p.color }}>{p.img ? <img src={p.img} alt={p.name} loading="lazy" /> : <i>{p.emoji}</i>}</div>
-                <h3>{p.name}</h3>
-                <div className="row"><span><b>₹{p.price}</b> <s>₹{p.mrp}</s></span><a className="btn sm" href={SHOP + '/products'}>Add</a></div>
-              </article>
-            ))}
-          </div>
-        </section>
+function Hero() {
+  return (
+    <section className="hero" id="home">
+      <motion.div
+        className="hero-copy"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.2, 0.75, 0.25, 1] }}
+      >
+        <p className="eyebrow"><span className="eyebrow-dot" /> A little wonderland in Panipat</p>
+        <h1>Small finds.<br />Big <em>play.</em></h1>
+        <p className="hero-intro">The toy they didn’t know they needed. The gift they won’t put down. Find a little something for every kind of curious.</p>
+        <div className="hero-actions">
+          <a className="button button-dark" href={SHOP + '/products'}>Find your next favourite <ExternalArrow /></a>
+          <a className="under-link" href="#finds">Take a look around <ArrowDown size={16} aria-hidden="true" /></a>
+        </div>
+        <div className="hero-note"><span>₹</span><p>Little joys, all over town.<br /><b>Same-day delivery available in Panipat.</b></p></div>
+      </motion.div>
+      <motion.div
+        className="hero-art"
+        initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ duration: 0.9, delay: 0.1, ease: [0.2, 0.75, 0.25, 1] }}
+      >
+        <img src={HERO_MASCOT} alt="ToysHub's happy pink-and-white panda mascot" fetchPriority="high" />
+        <span className="art-stamp">HELLO,<br />PLAYTIME!</span>
+        <span className="art-caption">A LITTLE JOY, FROM TOYSHUB</span>
+      </motion.div>
+      <a className="hero-scroll" href="#finds"><span>SCROLL FOR THE GOOD STUFF</span><ArrowDown size={15} aria-hidden="true" /></a>
+      <span className="hero-index">TOYSHUB · 01 / 04</span>
+    </section>
+  )
+}
 
-        <section data-s className="end">
-          <div className="rv"><h2>Ready to play?</h2><a className="btn yellow" href={SHOP + '/products'}>Shop now 🛒</a>
-            <footer>© ToysHub Panipat · Toys for every child</footer></div>
-        </section>
+function ProductCard({ product, index }) {
+  const saving = Math.round((1 - product.price / product.mrp) * 100)
+  return (
+    <motion.article
+      className="product"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
+    >
+      <a className="product-image" href={product.url} aria-label={`View ${product.name}`}>
+        <span className="sale-tag">-{saving}%</span>
+        <img src={product.image} alt={product.name} loading="lazy" />
+        <span className="product-view">TAKE A CLOSER LOOK <ArrowUpRight size={15} aria-hidden="true" /></span>
+      </a>
+      <div className="product-details">
+        <div><h3>{product.name}</h3><span>TOYSHUB PICK</span></div>
+        <p><b>{money(product.price)}</b><s>{money(product.mrp)}</s></p>
+      </div>
+    </motion.article>
+  )
+}
+
+function Finds() {
+  return (
+    <section className="finds section-wrap" id="finds">
+      <div className="section-topline"><span>01 — THE HAPPY FINDS</span><a href={SHOP + '/products'}>See everything in store <ExternalArrow /></a></div>
+      <div className="section-heading">
+        <div><p className="eyebrow">A few very good picks</p><h2>Instant<br /><em>favourites.</em></h2></div>
+        <p>Little treats, clever finds, and gifts that get the good kind of “wow”.</p>
+      </div>
+      <div className="product-grid">
+        {products.map((product, index) => <ProductCard key={product.name} product={product} index={index} />)}
+      </div>
+    </section>
+  )
+}
+
+function Moods() {
+  return (
+    <section className="moods" id="moods">
+      <div className="section-wrap">
+        <div className="section-topline"><span>02 — PICK YOUR KIND OF PLAY</span><span>FOUR WAYS TO FIND YOUR THING</span></div>
+        <div className="section-heading mood-heading">
+          <div><p className="eyebrow">Start wherever you like</p><h2>What are we<br />in the <em>mood for?</em></h2></div>
+          <p>From pocket-money surprises to the one gift they’ve been talking about all week.</p>
+        </div>
+        <div className="mood-list">
+          {categories.map((category, index) => (
+            <a className="mood-row" href={category.url} key={category.name}>
+              <span className="mood-number">0{index + 1}</span>
+              <span className="mood-title">{category.name}</span>
+              <span className="mood-detail">{category.detail}</span>
+              <span className="mood-thumb"><img src={category.image} alt="" loading="lazy" /></span>
+              <span className="mood-arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Campaign() {
+  return (
+    <section className="campaign section-wrap" id="about">
+      <div className="campaign-copy">
+        <p className="eyebrow"><span className="eyebrow-dot" /> THE LITTLE-PRICE, BIG-SMILE DEPARTMENT</p>
+        <h2>Good things<br />come in <em>₹99s.</em></h2>
+        <p>Meet the 99 Store: a whole shelf of little surprises, ready to make an ordinary day a bit more fun.</p>
+        <a className="button button-light" href={categories[0].url}>Wander through the 99 Store <ExternalArrow /></a>
+      </div>
+      <a className="campaign-image" href={categories[0].url} aria-label="Explore ToysHub's 99 Store">
+        <img src={CAMPAIGN_IMAGE} alt="ToysHub 99 Store, with toys and gifts for every child" loading="lazy" />
+      </a>
+      <span className="campaign-index">THE 99 STORE · TOYSHUB PANIPAT</span>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-main section-wrap">
+        <div><a className="wordmark footer-wordmark" href="#home">toys<span>hub</span><b>®</b></a><p>A little wonderland in Panipat.<br />Toys, games, gifts & a whole lot of joy.</p></div>
+        <div className="footer-links"><span>COME SAY HELLO</span><a href="tel:+917419174197">+91 74191 74197</a><a href="https://www.instagram.com/toyshub_pnp/" target="_blank" rel="noreferrer">Instagram <ExternalArrow /></a></div>
+        <a className="footer-shop" href={SHOP + '/products'}>There’s more where that came from <ArrowUpRight size={22} aria-hidden="true" /></a>
+      </div>
+      <div className="footer-bottom section-wrap"><span>© ToysHub Panipat · Toys for every child</span><a href="#home">BACK TO THE TOP ↑</a><span>MADE FOR PLAY</span></div>
+    </footer>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Finds />
+        <Moods />
+        <Campaign />
       </main>
+      <Footer />
     </>
   )
 }

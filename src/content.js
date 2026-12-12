@@ -1,22 +1,61 @@
-// Saara text/products yahin se badlo. Real product photo ho to `img: '/p/durian.webp'` daal do.
 export const SHOP = 'https://www.toyshubindia.com'
-export const ticker = ['TOYS FOR EVERY CHILD', 'YOU NAME IT WE HAVE IT', 'SAME DAY SHIPPING AVAILABLE']
+export const HERO_MASCOT = `${SHOP}/GIF/teddybear.gif`
+export const CAMPAIGN_IMAGE = 'https://res.cloudinary.com/dph5dxikv/image/upload/v1783059968/ChatGPT_Image_Jul_3_2026_11_40_53_AM_1_gozy0b.png'
+
 export const categories = [
-  { name: '99/- Store', emoji: '🎁', color: '#fcd34d', link: '/products?category_name=99-store' },
-  { name: 'Gift Card', emoji: '💳', color: '#ef4444', link: '/products?category_name=gift-card' },
-  { name: 'Imported Items', emoji: '🏎️', color: '#7c3aed', link: '/products' },
-  { name: 'Kids Gadgets', emoji: '⌚', color: '#38bdf8', link: '/products' },
-  { name: '99/- Wipes', emoji: '🧻', color: '#ec4899', link: '/products' },
+  {
+    name: 'The ₹99 store',
+    detail: 'Small surprises. Very happy prices.',
+    image: 'https://res.cloudinary.com/dph5dxikv/image/upload/v1783089935/ChatGPT_Image_Jul_3_2026_08_02_05_PM_v2jcsa.png',
+    url: `${SHOP}/products?category_name=99%2F--store-1`,
+  },
+  {
+    name: 'Gift cards',
+    detail: 'Let them pick their own kind of fun.',
+    image: 'https://res.cloudinary.com/dph5dxikv/image/upload/v1783089960/ChatGPT_Image_Jul_3_2026_08_06_22_PM_t41kdu.png',
+    url: `${SHOP}/products?category_name=gift-card`,
+  },
+  {
+    name: 'Imported finds',
+    detail: 'Unexpected little things from everywhere.',
+    image: 'https://res.cloudinary.com/dph5dxikv/image/upload/v1783089948/ChatGPT_Image_Jul_3_2026_08_03_04_PM_n28hm4.png',
+    url: `${SHOP}/products?category_name=imported-items-1`,
+  },
+  {
+    name: 'Kids’ gadgets',
+    detail: 'For curious hands and busy minds.',
+    image: 'https://res.cloudinary.com/dph5dxikv/image/upload/v1783580447/WhatsApp_Image_2026-07-07_at_4.57.15_PM_ldr6jm.jpg',
+    url: `${SHOP}/products?category_name=kids-gadgets`,
+  },
 ]
-export const stats = [
-  ['₹99', 'Store: sab kuchh sirf ₹99 mein'], ['Same day', 'shipping available'],
-  ['30%', 'OFF on top picks'], ['1000s', 'toys, games & gifts'],
-]
+
 export const products = [
-  { name: 'Durian Squishy Toy', price: 489, mrp: 699, emoji: '🟡', color: '#bef264' },
-  { name: 'Burger Squishy Toy', price: 139, mrp: 199, emoji: '🍔', color: '#fdba74' },
-  { name: 'Dragon Fruit Squishy', price: 489, mrp: 699, emoji: '🐉', color: '#f9a8d4' },
-  { name: 'Cute Bear Straw Sipper', price: 139, mrp: 199, emoji: '🧸', color: '#bae6fd' },
-  { name: 'Carrot Squishy Toy', price: 139, mrp: 199, emoji: '🥕', color: '#fed7aa' },
-  { name: 'Salty Butter Squishy', price: 209, mrp: 299, emoji: '🧈', color: '#fde68a' },
+  {
+    name: 'Cute bear-shaped straw sipper',
+    price: 139,
+    mrp: 199,
+    image: 'https://api.toyshub.org.in/uploads/images/1796989451727-690149540.jpeg',
+    url: `${SHOP}/product-detail/cute-bear-shaped-straw-sipper`,
+  },
+  {
+    name: 'Durian squishy toy',
+    price: 489,
+    mrp: 699,
+    image: 'https://api.toyshub.org.in/uploads/images/1796629826855-280452448.jpeg',
+    url: `${SHOP}/product-detail/durian-squishy-toy`,
+  },
+  {
+    name: 'Stylish knitted mini tote bag',
+    price: 139,
+    mrp: 199,
+    image: 'https://api.toyshub.org.in/uploads/images/1796630163829-480052824.jpeg',
+    url: `${SHOP}/product-detail/stylish-knitted-mini-tote-bag`,
+  },
+  {
+    name: 'Portable mini hair straightener',
+    price: 139,
+    mrp: 199,
+    image: 'https://api.toyshub.org.in/uploads/images/1796629685463-288081340.jpeg',
+    url: `${SHOP}/product-detail/portable-mini-hair-straightener`,
+  },
 ]
