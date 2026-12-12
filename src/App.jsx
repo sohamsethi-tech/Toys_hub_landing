@@ -183,7 +183,7 @@ function Moods() {
 
 function Campaign() {
   return (
-    <section className="campaign section-wrap" id="about">
+    <section className="campaign" id="about">
       <div className="campaign-copy">
         <p className="eyebrow"><span className="eyebrow-dot" /> THE LITTLE-PRICE, BIG-SMILE DEPARTMENT</p>
         <h2>Good things<br />come in <em>₹99s.</em></h2>

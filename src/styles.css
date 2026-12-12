@@ -133,16 +133,16 @@ h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
 .moods-trail img { width: 88px; height: 88px; background: #e6e6e4; mix-blend-mode: multiply; object-fit: contain; animation: snail-crawl 6s ease-in-out infinite alternate; }
 @keyframes snail-crawl { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
 
-.campaign { position: relative; display: grid; min-height: 570px; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 5vw; padding-top: 100px; padding-bottom: 100px; background-color: #fff3d4; background-image: radial-gradient(rgba(236, 110, 154, .12) .8px, transparent .8px); background-size: 26px 26px; }
+.campaign { position: relative; display: grid; min-height: 570px; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 5vw; width: 100%; max-width: none; margin: 0; padding: 100px 7vw; background-color: #fbdde8; background-image: radial-gradient(rgba(217, 126, 159, .14) .8px, transparent .8px); background-size: 26px 26px; }
 .campaign-copy { max-width: 440px; }
 .campaign-copy h2 { margin: 26px 0 20px; font-size: 58px; font-weight: 600; letter-spacing: -3px; line-height: .98; }
 .campaign-copy > p:not(.eyebrow) { max-width: 380px; margin-bottom: 28px; color: var(--muted); font-size: 14px; line-height: 1.75; }
 .button-light { border-color: var(--ink); background: transparent; }
-.button-light:hover { background: var(--yellow); }
+.button-light:hover { background: #f5bfd0; }
 .campaign-image { display: block; overflow: hidden; background: #e7e6e2; }
 .campaign-image img { width: 100%; height: auto; transition: transform .5s ease; }
 .campaign-image:hover img { transform: scale(1.025); }
-.campaign-index { position: absolute; right: 0; bottom: 48px; color: #777771; font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.campaign-index { position: absolute; right: 7vw; bottom: 48px; color: #777771; font-size: 9px; font-weight: 700; letter-spacing: .13em; }
 
 .footer { background: #243a43; color: #f2faff; }
 .footer-main { display: grid; min-height: 260px; grid-template-columns: 1fr .8fr 1fr; align-items: center; gap: 35px; padding-top: 38px; padding-bottom: 38px; }
