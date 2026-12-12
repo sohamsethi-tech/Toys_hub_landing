@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
-import { CAMPAIGN_IMAGE, categories, HERO_MASCOT, products, SHOP } from './content.js'
+import { BEE_MASCOT, CAMPAIGN_IMAGE, categories, HERO_MASCOT, products, SHOP, SNAIL_MASCOT } from './content.js'
 
 const money = (value) => `₹${value.toLocaleString('en-IN')}`
 
@@ -131,7 +131,10 @@ function Finds() {
       <div className="section-topline"><span>01 — THE HAPPY FINDS</span><a href={SHOP + '/products'}>See everything in store <ExternalArrow /></a></div>
       <div className="section-heading">
         <div><p className="eyebrow">A few very good picks</p><h2>Instant<br /><em>favourites.</em></h2></div>
-        <p>Little treats, clever finds, and gifts that get the good kind of “wow”.</p>
+        <div className="finds-aside">
+          <p>Little treats, clever finds, and gifts that get the good kind of “wow”.</p>
+          <span className="mascot-badge bee-badge"><img src={BEE_MASCOT} alt="" loading="lazy" /></span>
+        </div>
       </div>
       <div className="product-grid">
         {products.map((product, index) => <ProductCard key={product.name} product={product} index={index} />)}
@@ -159,6 +162,10 @@ function Moods() {
               <span className="mood-arrow"><ArrowUpRight size={21} aria-hidden="true" /></span>
             </a>
           ))}
+        </div>
+        <div className="moods-trail" aria-hidden="true">
+          <span>NO RUSH. GOOD THINGS TAKE PLAYTIME.</span>
+          <img src={SNAIL_MASCOT} alt="" loading="lazy" />
         </div>
       </div>
     </section>

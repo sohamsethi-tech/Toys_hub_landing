@@ -1,5 +1,7 @@
 export const SHOP = 'https://www.toyshubindia.com'
 export const HERO_MASCOT = `${SHOP}/GIF/teddybear.gif`
+export const BEE_MASCOT = `${SHOP}/images/footer/bee.gif`
+export const SNAIL_MASCOT = `${SHOP}/images/footer/snail.gif`
 export const CAMPAIGN_IMAGE = 'https://res.cloudinary.com/dph5dxikv/image/upload/v1783059968/ChatGPT_Image_Jul_3_2026_11_40_53_AM_1_gozy0b.png'
 
 export const categories = [
