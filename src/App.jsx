@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
-import { BEE_MASCOT, CAMPAIGN_IMAGE, categories, HERO_MASCOT, products, SHOP, SNAIL_MASCOT } from './content.js'
+import { ArrowDown, ArrowRight, ArrowUpRight, Gift, Menu, Sparkles, X } from 'lucide-react'
+import { BEE_MASCOT, BRAND_LOGO, CAMPAIGN_IMAGE, categories, HERO_MASCOT, products, SHOP, SNAIL_MASCOT } from './content.js'
 
 const money = (value) => `₹${value.toLocaleString('en-IN')}`
 
@@ -12,41 +12,50 @@ function ExternalArrow() {
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const links = [
-    { label: 'The finds', href: '#finds' },
-    { label: 'Shop by mood', href: '#moods' },
-    { label: 'Our little corner', href: '#about' },
+    { label: 'Happy finds', href: '#finds' },
+    { label: 'Pick your play', href: '#moods' },
+    { label: 'The ₹99 nook', href: '#about' },
   ]
 
   return (
     <>
-      <div className="ticker" aria-label="Toys for every child. Same-day shipping available in Panipat.">
+      <div className="ticker" aria-label="Little things, big smiles. Same-day delivery around Panipat.">
         <div className="ticker-track" aria-hidden="true">
           {Array.from({ length: 2 }).map((_, index) => (
             <span className="ticker-set" key={index}>
-              <span>TOYS FOR EVERY CHILD</span><i />
-              <span>YOU NAME IT, WE HAVE IT</span><i />
-              <span>SAME-DAY SHIPPING IN PANIPAT</span><i />
+              <Sparkles size={13} />
+              <span>LITTLE THINGS, BIG SMILES</span>
+              <i>✳</i>
+              <span>SAME-DAY DELIVERY AROUND PANIPAT</span>
+              <Sparkles size={13} />
             </span>
           ))}
         </div>
       </div>
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="ToysHub home">toys<span>hub</span><b>®</b></a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {links.map((link) => <a href={link.href} key={link.label}>{link.label}</a>)}
-        </nav>
-        <a className="header-shop" href={SHOP + '/products'}>
-          Shop all toys <ExternalArrow />
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
+        <div className="header-shell">
+          <a className="brand-lockup" href="#home" aria-label="ToysHub home">
+            <img className="brand-logo" src={BRAND_LOGO} alt="" />
+            <span className="brand-copy"><strong>toys<span>hub</span></strong><small>WHERE FUN BEGINS</small></span>
+          </a>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {links.map((link) => <a href={link.href} key={link.label}>{link.label}</a>)}
+          </nav>
+          <div className="header-actions">
+            <a className="header-shop" href={SHOP + '/products'} aria-label="Shop ToysHub toys">
+              <span>Pick a little joy</span><Gift size={17} aria-hidden="true" /><ExternalArrow />
+            </a>
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
       </header>
       <AnimatePresence>
         {menuOpen && (

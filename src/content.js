@@ -1,4 +1,5 @@
 export const SHOP = 'https://www.toyshubindia.com'
+export const BRAND_LOGO = `${SHOP}/images/logo/toys_hub_logo.png`
 export const HERO_MASCOT = `${SHOP}/GIF/teddybear.gif`
 export const BEE_MASCOT = `${SHOP}/images/footer/bee.gif`
 export const SNAIL_MASCOT = `${SHOP}/images/footer/snail.gif`
